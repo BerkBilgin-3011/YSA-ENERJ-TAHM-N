@@ -22,7 +22,22 @@ Toplam parametre: 2945
 Adam (learning rate 0.001), 20 epoch, batch size 32, validation split 0.20.
 
 ## Model Karşılaştırması (Test Verisi)
-Sonuçlar, `python enerji_tahmin.py` çalıştırıldığında bu dosyaya otomatik yazılır.
+|  | MSE | MAE | RMSE | R2 |
+|---|---|---|---|---|
+| MSE Modeli | 1.4361 | 0.9497 | 1.1984 | 0.9718 |
+| MAE Modeli | 1.623 | 1.0346 | 1.274 | 0.9682 |
+
+MSE Modeli daha başarılıdır: test RMSE değeri 1.198 kWh (MAE Modeli: 1.274 kWh), R² değeri 0.9718 (MAE Modeli: 0.9682). MAE değerleri: MSE Modeli 0.950 kWh, MAE Modeli 1.035 kWh.
+
+![Kayıp grafikleri](kayip_grafikleri.png)
+![Gerçek ve tahmin](gercek_tahmin.png)
+
+## Kaydedilen Modelle Senaryo Tahminleri
+|  | sicaklik_C | kisi_sayisi | aktif_cihaz_sayisi | ort_kullanim_suresi_saat | tahmin_kWh |
+|---|---|---|---|---|---|
+| Soğuk gün - 4 kişi | 5 | 4 | 8 | 6 | 21.76 |
+| Ilık gün - 1 kişi | 22 | 1 | 3 | 2 | 6.74 |
+| Sıcak gün - yoğun kullanım | 36 | 6 | 14 | 10 | 36.09 |
 
 ## Dosyalar
 - `enerji_tahmin.py`: kaynak kod
